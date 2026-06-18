@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحلى رسالة لأغلى حد</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .card-container {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .card {
+            width: 320px;
+            height: 220px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* واجهة الرسالة قبل الضغط */
+        .card-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: #ff477e;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+        .card-front .heart {
+            font-size: 50px;
+            animation: beat 1.2s infinite;
+            margin-bottom: 10px;
+        }
+        .card-front p {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        /* ظهر الرسالة (المحتوى اللي هيظهر) */
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid #ff477e;
+        }
+        .message {
+            font-size: 20px;
+            color: #4a4a4a;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .letter-r {
+            font-size: 35px;
+            color: #ff477e;
+            font-weight: 900;
+            font-family: 'Georgia', serif;
+            background: #ffe5ec;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.2);
+        }
+        /* تأثير اللف عند الضغط */
+        .card.open {
+            transform: rotateY(180deg);
+        }
+        /* أنيميشن نبض القلب */
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" onclick="toggleCard()">
+        <div class="card" id="myCard">
+            <div class="card-front">
+                <div class="heart">❤️</div>
+                <p>اضغط هنا لفتح الرسالة ✨</p>
+            </div>
+            <div class="card-back">
+                <p class="message">انتي احسن ام في الحياه وربنا يخليكي ليا</p>
+                <div class="letter-r">R</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard() {
+            const card = document.getElementById('myCard');
+            card.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
